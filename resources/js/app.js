@@ -5,3 +5,6 @@
  */
 
 import './echo';
+
+// Import visual components
+import './visuals/VisualLoader.js';

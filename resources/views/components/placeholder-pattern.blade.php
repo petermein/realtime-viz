@@ -1,5 +1,5 @@
 @props([
-    'id' => uniqid(),
+    'id' => \Ramsey\Uuid\Uuid::uuid7()->toString(),
 ])
 
 <svg {{ $attributes }} fill="none">
