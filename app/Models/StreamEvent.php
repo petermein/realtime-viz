@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
-use App\Models\Casts\BinaryUuidCast;
+use App\Models\Casts\UuidCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class StreamEvent extends Model
 {
+    use HasFactory;
+
+    protected $table = 'projections_stream_events';
+
     protected $fillable = [
         'stream_id',
         'event_data',
@@ -16,7 +21,7 @@ class StreamEvent extends Model
     protected $casts = [
         'event_data' => 'array',
         'occurred_at' => 'datetime',
-        'stream_id' => BinaryUuidCast::class,
+        'stream_id' => UuidCast::class,
     ];
 
     public function stream()

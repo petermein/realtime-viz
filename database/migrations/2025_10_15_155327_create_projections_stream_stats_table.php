@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('projections_stream_stats', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('stream_id')->constrained()->onDelete('cascade');
+            $table->uuid('stream_id');
             $table->integer('event_count')->default(0);
             $table->timestamp('last_event_at')->nullable();
             $table->json('aggregate_stats')->nullable();

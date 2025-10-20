@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
-use App\Models\Casts\BinaryUuidCast;
+use App\Models\Casts\UuidCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class StreamVisual extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'stream_id',
         'visual_type',
@@ -17,7 +20,7 @@ class StreamVisual extends Model
     protected $casts = [
         'config' => 'array',
         'is_active' => 'boolean',
-        'stream_id' => BinaryUuidCast::class,
+        'stream_id' => UuidCast::class,
     ];
 
     public function stream()

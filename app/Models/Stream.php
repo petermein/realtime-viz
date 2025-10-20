@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
-use App\Models\Casts\BinaryUuidCast;
+use App\Models\Casts\UuidCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
 class Stream extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'tenant_id',
         'name',
@@ -22,8 +25,8 @@ class Stream extends Model
         'capabilities' => 'array',
         'settings' => 'array',
         'is_public' => 'boolean',
-        'id' => BinaryUuidCast::class,
-        'tenant_id' => BinaryUuidCast::class,
+        'id' => UuidCast::class,
+        'tenant_id' => UuidCast::class,
     ];
 
     public $incrementing = false;

@@ -2,13 +2,17 @@
 
 namespace App\Models;
 
-use App\Models\Casts\BinaryUuidCast;
+use App\Models\Casts\UuidCast;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 use Ramsey\Uuid\Uuid;
 
 class Tenant extends Model
 {
+    /** @use HasFactory<\Database\Factories\UserFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'api_token',
@@ -17,7 +21,7 @@ class Tenant extends Model
 
     protected $casts = [
         'settings' => 'array',
-        'id' => BinaryUuidCast::class,
+        'id' => UuidCast::class,
     ];
 
     public $incrementing = false;

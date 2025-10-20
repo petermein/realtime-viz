@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('streams', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('tenant_id')->constrained()->onDelete('cascade');
+            $table->uuid('id')->primary();
+            $table->uuid('tenant_id');
             $table->string('name');
             $table->string('slug')->unique();
             $table->json('capabilities');

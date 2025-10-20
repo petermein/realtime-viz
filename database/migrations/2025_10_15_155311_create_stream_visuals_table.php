@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('stream_visuals', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('stream_id')->constrained()->onDelete('cascade');
+            $table->uuid('stream_id');
             $table->string('visual_type');
             $table->json('config')->nullable();
             $table->boolean('is_active')->default(true);

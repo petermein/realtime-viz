@@ -16,6 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Drop all existing data
+        $this->command->info('Dropping all existing data...');
+
+        // Delete in reverse dependency order to avoid foreign key constraints
+        StreamEvent::query()->delete();
+        StreamVisual::query()->delete();
+        Stream::query()->delete();
+        Tenant::query()->delete();
+        User::query()->delete();
+
+        $this->command->info('All existing data dropped successfully!');
+
         // Create test user
         $user = User::factory()->create([
             'name' => 'Test User',
